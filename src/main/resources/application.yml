@@ -1,0 +1,14 @@
+spring:
+    datasource:
+        username: ${DATABASE_USERNAME}
+        password: ${DATABASE_PASSWORD}
+        url: ${DATABASE_URL}
+        driver-class-name: org.postgresql.Driver
+    config:
+        import: optional:file:.env[.properties]
+    application:
+        name: pulsetask-api
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: true

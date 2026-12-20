@@ -1,6 +1,7 @@
 package kelvyn.dev.pulsetask_api.user.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
@@ -10,6 +11,8 @@ import kelvyn.dev.pulsetask_api.user.dto.UserUpdateRequest;
 import kelvyn.dev.pulsetask_api.user.model.UserEntity;
 import kelvyn.dev.pulsetask_api.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +28,7 @@ public class UserController {
     private final UserService userService;
     
     @GetMapping("/{userId}")
+    @ResponseStatus(value = HttpStatus.OK)
     public UserResponse getUserById(@PathVariable Long userId) {
         UserEntity user = userService.getUserById(userId);
 
@@ -32,12 +36,14 @@ public class UserController {
     }
 
     @PostMapping
+    @ResponseStatus(value = HttpStatus.CREATED)
     public UserResponse createUser(@Valid @RequestBody UserRegisterRequest request){
         UserEntity user = userService.createUser(request);
         return UserResponse.from(user);     
     }
 
     @PatchMapping("/{userId}")
+    @ResponseStatus(value = HttpStatus.OK)
     public UserResponse updateUser(@PathVariable Long userId, @Valid @RequestBody UserUpdateRequest request) {
         UserEntity user = userService.updateUser(userId, request);
         return UserResponse.from(user);
