@@ -1,6 +1,7 @@
 package kelvyn.dev.pulsetask_api.task.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record TaskCreateRequest(
@@ -9,5 +10,8 @@ public record TaskCreateRequest(
     String title,
 
     @Size(max = 1000, message = "A descrição deve ter no máximo 1000 caracteres")
-    String description
+    String description,
+
+    @NotNull(message = "O ID do usuário na task é obrigatório")
+    Long userId
 ) {}

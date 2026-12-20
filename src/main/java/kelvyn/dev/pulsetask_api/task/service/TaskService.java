@@ -1,5 +1,45 @@
 package kelvyn.dev.pulsetask_api.task.service;
 
+import org.springframework.stereotype.Service;
+
+import kelvyn.dev.pulsetask_api.core.exception.custom.NotFoundException;
+import kelvyn.dev.pulsetask_api.task.dto.TaskCreateRequest;
+import kelvyn.dev.pulsetask_api.task.dto.TaskUpdateRequest;
+import kelvyn.dev.pulsetask_api.task.model.TaskEntity;
+import kelvyn.dev.pulsetask_api.task.repository.TaskRepository;
+import kelvyn.dev.pulsetask_api.user.model.UserEntity;
+import kelvyn.dev.pulsetask_api.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
 public class TaskService {
-    
+    private final TaskRepository taskRepository;
+    private final UserRepository userRepository;
+
+    public TaskEntity getTaskById(Long taskId) {
+        return taskRepository.findById(taskId).orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));
+    }
+
+    public TaskEntity createTask(TaskCreateRequest request){
+        UserEntity user = userRepository.findById(request.userId())
+                .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
+
+        TaskEntity task = TaskEntity.builder()
+        .title(request.title())
+        .description(request.description())
+        .user(user)
+        .build();
+
+        return taskRepository.save(task);
+    }
+
+    public TaskEntity updateTask(Long taskId, TaskUpdateRequest request) {
+        TaskEntity task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));
+
+        task.update(request.title(), request.description());
+
+        return taskRepository.save(task);
+    }
 }

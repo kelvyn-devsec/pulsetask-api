@@ -40,6 +40,18 @@ public class UserEntity {
         changePassword(password);
     }
 
+    public void update(String name, String email, String password) {
+        if(name != null){
+            changeName(name);
+        }
+        if(email != null){
+            changeEmail(email);
+        }
+        if(password != null){
+            changePassword(password);
+        }
+    }
+
     public void changeName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("O nome do usuário não pode ser vazio");
