@@ -14,4 +14,9 @@ public record TaskCreateRequest(
 
     @NotNull(message = "O ID do usuário na task é obrigatório")
     Long userId
-) {}
+) {
+    public TaskCreateRequest{
+        title = title == null ? null : title.trim();
+        description = description == null ? null : description.trim();
+    }
+}

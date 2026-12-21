@@ -8,4 +8,9 @@ public record TaskUpdateRequest(
 
     @Size(max = 1000, message = "A descrição deve ter no máximo 1000 caracteres")
     String description
-) {}
+) {
+    public TaskUpdateRequest{
+        title = title == null ? null : title.trim();
+        description = description == null ? null : description.trim();
+    }
+}
