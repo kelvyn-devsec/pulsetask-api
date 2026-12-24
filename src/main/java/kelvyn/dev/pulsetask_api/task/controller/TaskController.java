@@ -12,12 +12,15 @@ import kelvyn.dev.pulsetask_api.task.model.TaskEntity;
 import kelvyn.dev.pulsetask_api.task.service.TaskService;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/task")
@@ -28,8 +31,12 @@ public class TaskController {
     @GetMapping("/{taskId}")
     @ResponseStatus(value = HttpStatus.OK)
     public TaskResponse getTaskById(@PathVariable Long taskId) {
-        TaskEntity task = taskService.getTaskById(taskId);
-        return TaskResponse.from(task);
+        return taskService.getTaskProjectedById(taskId);
+    }
+
+    @GetMapping
+    public List<TaskResponse> getAllTasks() {
+        return taskService.getAllTaskProjected();
     }
 
     @PostMapping

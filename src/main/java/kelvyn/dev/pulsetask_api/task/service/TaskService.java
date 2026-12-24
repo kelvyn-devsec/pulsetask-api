@@ -1,9 +1,13 @@
 package kelvyn.dev.pulsetask_api.task.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import kelvyn.dev.pulsetask_api.core.exception.custom.NotFoundException;
 import kelvyn.dev.pulsetask_api.task.dto.TaskCreateRequest;
+import kelvyn.dev.pulsetask_api.task.dto.TaskResponse;
 import kelvyn.dev.pulsetask_api.task.dto.TaskUpdateRequest;
 import kelvyn.dev.pulsetask_api.task.model.TaskEntity;
 import kelvyn.dev.pulsetask_api.task.repository.TaskRepository;
@@ -16,6 +20,15 @@ import lombok.RequiredArgsConstructor;
 public class TaskService {
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
+
+    @Transactional(readOnly = true)
+    public TaskResponse getTaskProjectedById(Long taskId) {
+        return taskRepository.findProjectedById(taskId).orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));
+    }
+    @Transactional(readOnly = true)
+    public List<TaskResponse> getAllTaskProjected() {
+        return taskRepository.findAllBy();
+    }
 
     public TaskEntity getTaskById(Long taskId) {
         return taskRepository.findById(taskId).orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));

@@ -1,10 +1,15 @@
 package kelvyn.dev.pulsetask_api.user.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import kelvyn.dev.pulsetask_api.user.repository.UserRepository;
 import kelvyn.dev.pulsetask_api.core.exception.custom.InvalidInputException;
 import kelvyn.dev.pulsetask_api.core.exception.custom.NotFoundException;
 import kelvyn.dev.pulsetask_api.user.dto.UserRegisterRequest;
+import kelvyn.dev.pulsetask_api.user.dto.UserResponse;
 import kelvyn.dev.pulsetask_api.user.dto.UserUpdateRequest;
 import kelvyn.dev.pulsetask_api.user.model.UserEntity;
 import lombok.RequiredArgsConstructor;
@@ -14,8 +19,15 @@ import lombok.RequiredArgsConstructor;
 public class UserService {
     private final UserRepository userRepository;
 
-    public UserEntity getUserById(Long userId) {
-        return userRepository.findById(userId).orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
+    @Transactional(readOnly = true)
+    public List<UserResponse> getAllUsers() {
+        return userRepository.findAllBy();
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse getUserById(Long userId) {
+        return userRepository.findProjectedById(userId)
+                .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
     }
     
     public UserEntity createUser(UserRegisterRequest userRegisterRequest) {
