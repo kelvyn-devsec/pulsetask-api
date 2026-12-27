@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import kelvyn.dev.pulsetask_api.core.dto.PageResponse;
 import kelvyn.dev.pulsetask_api.task.dto.TaskCreateRequest;
 import kelvyn.dev.pulsetask_api.task.dto.TaskResponse;
 import kelvyn.dev.pulsetask_api.task.dto.TaskUpdateRequest;
@@ -12,8 +13,7 @@ import kelvyn.dev.pulsetask_api.task.model.TaskEntity;
 import kelvyn.dev.pulsetask_api.task.service.TaskService;
 import lombok.RequiredArgsConstructor;
 
-import java.util.List;
-
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -35,8 +35,9 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskResponse> getAllTasks() {
-        return taskService.getAllTaskProjected();
+    @ResponseStatus(value = HttpStatus.OK)
+    public PageResponse<TaskResponse> getAllTasks(Pageable pageable) {
+        return PageResponse.from(taskService.getAllTaskProjected(pageable));
     }
 
     @PostMapping

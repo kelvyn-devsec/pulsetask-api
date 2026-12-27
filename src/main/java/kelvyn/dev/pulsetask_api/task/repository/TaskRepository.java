@@ -1,8 +1,9 @@
 package kelvyn.dev.pulsetask_api.task.repository;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -15,8 +16,8 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long>{
         t.id, t.title, t.description, t.user.id)
         from TaskEntity t
         """)
-    List<TaskResponse> findAllBy();
-
+    Page<TaskResponse> findAllBy(Pageable pageable);
+    
     @Query("""
         select new kelvyn.dev.pulsetask_api.task.dto.TaskResponse(
         t.id, t.title, t.description, t.user.id)

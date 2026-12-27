@@ -1,7 +1,8 @@
 package kelvyn.dev.pulsetask_api.task.service;
 
-import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,9 +26,10 @@ public class TaskService {
     public TaskResponse getTaskProjectedById(Long taskId) {
         return taskRepository.findProjectedById(taskId).orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));
     }
+    
     @Transactional(readOnly = true)
-    public List<TaskResponse> getAllTaskProjected() {
-        return taskRepository.findAllBy();
+    public Page<TaskResponse> getAllTaskProjected(Pageable pageable) {
+        return taskRepository.findAllBy(pageable);
     }
 
     public TaskEntity getTaskById(Long taskId) {

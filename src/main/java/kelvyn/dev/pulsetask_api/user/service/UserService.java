@@ -1,7 +1,7 @@
 package kelvyn.dev.pulsetask_api.user.service;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,13 +20,17 @@ public class UserService {
     private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
-    public List<UserResponse> getAllUsers() {
-        return userRepository.findAllBy();
+    public Page<UserResponse> getAllUserProjected(Pageable pageable){
+        return userRepository.findAllBy(pageable);
     }
 
     @Transactional(readOnly = true)
-    public UserResponse getUserById(Long userId) {
-        return userRepository.findProjectedById(userId)
+    public UserResponse getProjectedUserById(Long id){
+        return userRepository.findProjectedById(id).orElseThrow( () -> new NotFoundException("Não foi possivel encontrar esse usuário"));
+    }
+
+    public UserEntity getUserById(Long userId) {
+        return userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
     }
     

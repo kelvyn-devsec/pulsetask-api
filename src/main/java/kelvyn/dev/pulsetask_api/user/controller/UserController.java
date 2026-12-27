@@ -1,7 +1,6 @@
 package kelvyn.dev.pulsetask_api.user.controller;
 
-import java.util.List;
-
+import kelvyn.dev.pulsetask_api.core.dto.PageResponse;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,6 +13,7 @@ import kelvyn.dev.pulsetask_api.user.model.UserEntity;
 import kelvyn.dev.pulsetask_api.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -27,16 +27,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserController {
     private final UserService userService;
 
-    @GetMapping
-    @ResponseStatus(value = HttpStatus.OK)
-    public List<UserResponse> getAllUsers() {
-        return userService.getAllUsers();
-    }
-
     @GetMapping("/{userId}")
     @ResponseStatus(value = HttpStatus.OK)
     public UserResponse getUserById(@PathVariable Long userId) {
-        return userService.getUserById(userId);
+        return userService.getProjectedUserById(userId);
+    }
+
+    @GetMapping
+    @ResponseStatus(value = HttpStatus.OK)
+    public PageResponse<UserResponse> getMethodName(Pageable pageable){
+        return PageResponse.from(userService.getAllUserProjected(pageable));
     }
 
     @PostMapping
