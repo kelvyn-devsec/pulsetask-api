@@ -25,7 +25,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
     from UserEntity u
     where u.id = :id    
     """)
-    Optional<UserResponse> findProjectedById(Long id);
+    Optional<UserResponse> findUserProjectedById(Long id);
 
     boolean existsByEmail(String email);
 }

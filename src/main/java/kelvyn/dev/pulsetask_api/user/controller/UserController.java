@@ -30,7 +30,7 @@ public class UserController {
     @GetMapping("/{userId}")
     @ResponseStatus(value = HttpStatus.OK)
     public UserResponse getUserById(@PathVariable Long userId) {
-        return userService.getProjectedUserById(userId);
+        return userService.getUserProjectedUserById(userId);
     }
 
     @GetMapping

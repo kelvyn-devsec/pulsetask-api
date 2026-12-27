@@ -25,8 +25,8 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public UserResponse getProjectedUserById(Long id){
-        return userRepository.findProjectedById(id).orElseThrow( () -> new NotFoundException("Não foi possivel encontrar esse usuário"));
+    public UserResponse getUserProjectedUserById(Long id){
+        return userRepository.findUserProjectedById(id).orElseThrow( () -> new NotFoundException("Não foi possivel encontrar esse usuário"));
     }
 
     public UserEntity getUserById(Long userId) {
